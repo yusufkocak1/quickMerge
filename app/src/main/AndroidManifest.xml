@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <queries>
+        <package android:name="com.zscaler.zscaler" />
+        <package android:name="com.cloudflare.cloudflareoneagent" />
+        <package android:name="com.cloudflare.onedotonedotonedotone" />
+        <package android:name="com.netskope.netskopeclient" />
+        <package android:name="com.twingate" />
+        <package android:name="com.tailscale.ipn" />
+        <package android:name="com.microsoft.scmx" />
+        <package android:name="com.fortinet.forticlient" />
+        <package android:name="com.paloaltonetworks.globalprotect" />
+        <package android:name="com.cisco.anyconnect.vpn.android.avf" />
+        <package android:name="com.fortinet.forticlient_vpn" />
+        <package android:name="net.openvpn.openvpn" />
+        <package android:name="de.blinkt.openvpn" />
+        <package android:name="com.wireguard.android" />
+        <package android:name="com.checkpoint.VPN" />
+        <package android:name="net.pulsesecure.pulsesecure" />
+        <package android:name="com.f5.edge.client_ics" />
+        <package android:name="com.sonicwall.mobileconnect" />
+    </queries>
+
+    <application
+        android:name=".QuickMergeApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="QuickMerge"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.QuickMerge">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
