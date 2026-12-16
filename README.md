@@ -49,4 +49,19 @@ Gereksinimler: JDK 17+ ve Android SDK (platform 36).
 ```
 
 Her push'ta GitHub Actions APK'yı derleyip `QuickMerge-apk` artifact'ı olarak yükler.
-Release APK şu an debug anahtarıyla imzalanır; dağıtım için kendi keystore'unuzu `signingConfigs` içine ekleyin.
+### İmzalama
+
+Release APK, `signing/keystore.properties` dosyasındaki anahtarla imzalanır (bu klasör git'e girmez).
+Dosya yoksa debug anahtarına düşülür.
+
+```properties
+storeFile=signing/quickmerge-release.jks
+storePassword=...
+keyAlias=quickmerge
+keyPassword=...
+```
+
+GitHub Actions'ta imzalı APK için repo secrets: `SIGNING_KEYSTORE_BASE64` (`base64 -w0 quickmerge-release.jks`),
+`SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`.
+
+> Güncellemeler aynı anahtarla imzalanmak zorunda. Anahtarı kaybederseniz uygulamayı kaldırıp yeniden kurmanız gerekir.
